@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الذكاء الاصطناعي في الاستشعار عن بعد | مشروع بحثي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Space Theme Palette */
+    --ink: #0B1D3A;        /* Deep Space Blue */
+    --ink-deep: #040D1A;   /* Void Black/Blue */
+    --paper: #F4F7F9;      /* Atmospheric Light Blue */
+    --paper-warm: #E9EEF2; /* Cloud Grey */
+    --copper: #D4AF37;     /* Satellite Gold Foil */
+    --copper-deep: #AA871C;
+    --rust: #E63946;       /* Infrared Red Accent */
+    --muted: #5B6B80;
+    --line: rgba(11, 29, 58, 0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: var(--paper);
+    color: var(--ink-deep);
+    font-size: 17px;
+    line-height: 1.85;
+    direction: rtl;
+    overflow-x: hidden;
+  }
+
+  .num, .yr { font-family: 'Playfair Display', serif; }
+  .en { font-family: 'Playfair Display', serif; font-style: italic; }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(212, 175, 55, 0.04) 0%, transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(11, 29, 58, 0.03) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ============ HERO ============ */
+  .hero {
+    min-height: 95vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 48px 32px 64px;
+    position: relative;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    font-size: 13px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+  }
+
+  .hero-top .badge {
+    background: var(--rust);
+    color: var(--paper);
+    padding: 6px 14px;
+    border-radius: 2px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+  }
+
+  .hero-center {
+    max-width: 950px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 60px 0;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Amiri', serif;
+    font-style: italic;
+    color: var(--copper-deep);
+    font-size: 22px;
+    margin-bottom: 24px;
+    letter-spacing: 0.02em;
+  }
+
+  .hero h1 {
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 900;
+    font-size: clamp(34px, 5.5vw, 68px);
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 28px;
+    letter-spacing: -0.02em;
+  }
+
+  .hero h1 .accent {
+    color: var(--rust);
+    font-style: normal;
+    position: relative;
+  }
+
+  .hero h1 .accent::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    right: 0;
+    left: 0;
+    height: 8px;
+    background: rgba(212, 175, 55, 0.3);
+    z-index: -1;
+  }
+
+  .hero-subtitle {
+    font-size: 22px;
+    color: var(--muted);
+    max-width: 750px;
+    margin: 0 auto;
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  .hero-supervisor {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 15px;
+    color: var(--copper-deep);
+    letter-spacing: 0.05em;
+    font-weight: 500;
+  }
+
+  /* Glossary term tooltip */
+  .term {
+    position: relative;
+    display: inline-block;
+    cursor: help;
+    border-bottom: 1.5px dotted var(--copper);
+    padding-bottom: 1px;
+    transition: color 0.2s;
+  }
+
+  .term:hover,
+  .term:focus { color: var(--rust); outline: none; }
+
+  .term-tip {
+    position: absolute;
+    bottom: calc(100% + 12px);
+    right: 50%;
+    transform: translateX(50%) translateY(8px);
+    background: var(--ink-deep);
+    color: var(--paper);
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.6;
+    width: max-content;
+    max-width: 280px;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    z-index: 200;
+    box-shadow: 0 12px 32px rgba(4, 13, 26, 0.3);
+    letter-spacing: 0;
+  }
+
+  .term-tip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    right: 50%;
+    transform: translateX(50%);
+    border: 6px solid transparent;
+    border-top-color: var(--ink-deep);
+  }
+
+  .term-tip em {
+    color: var(--copper);
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .term:hover .term-tip,
+  .term:focus .term-tip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(50%) translateY(0);
+  }
+
+  .hero-bottom {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+    padding-top: 40px;
+    border-top: 1px solid var(--line);
+  }
+
+  .stat { text-align: right; }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 56px;
+    line-height: 1;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  .stat-num .unit {
+    font-size: 22px;
+    color: var(--copper-deep);
+    margin-right: 6px;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    line-height: 1.4;
+  }
+
+  /* ============ NAV ============ */
+  .nav {
+    position: sticky;
+    top: 0;
+    background: rgba(244, 247, 249, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 100;
+    border-bottom: 1px solid var(--line);
+    padding: 16px 0;
+  }
+
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .nav-logo {
+    font-weight: 700;
+    color: var(--ink);
+    font-size: 15px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+    flex-wrap: wrap;
+  }
+
+  .nav-links a {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s;
+    position: relative;
+    padding-bottom: 4px;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 0;
+    height: 2px;
+    background: var(--rust);
+    transition: width 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--rust); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* ============ SECTIONS ============ */
+  section { padding: 100px 0; position: relative; }
+
+  .section-eyebrow {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--copper-deep);
+    font-size: 18px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .section-eyebrow::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  .section-eyebrow .ch {
+    font-family: 'Playfair Display', serif;
+    color: var(--rust);
+    font-weight: 900;
+    font-size: 28px;
+    line-height: 1;
+  }
+
+  .section-title {
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 900;
+    color: var(--ink);
+    margin-bottom: 24px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .section-intro {
+    font-size: 19px;
+    color: var(--muted);
+    max-width: 800px;
+    line-height: 1.8;
+    margin-bottom: 64px;
+  }
+
+  /* ============ INTRO SECTION ============ */
+  .intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+
+  .pull-quote {
+    background: var(--paper-warm);
+    border-right: 4px solid var(--rust);
+    padding: 32px 36px;
+    margin: 24px 0;
+    font-family: 'Amiri', serif;
+    font-size: 22px;
+    line-height: 1.7;
+    color: var(--ink);
+    font-style: italic;
+    position: relative;
+  }
+
+  .pull-quote::before {
+    content: '"';
+    position: absolute;
+    top: -10px;
+    right: 24px;
+    font-family: 'Playfair Display', serif;
+    font-size: 80px;
+    color: var(--copper);
+    opacity: 0.4;
+    line-height: 1;
+  }
+
+  .pull-quote cite {
+    display: block;
+    margin-top: 16px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 14px;
+    font-style: normal;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* ============ MODELS / CARDS ============ */
+  .models-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .model-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 36px 32px;
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+  }
+
+  .model-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 0;
+    height: 100%;
+    background: var(--ink);
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 0;
+  }
+
+  .model-card:hover::before { width: 100%; }
+  .model-card:hover { color: var(--paper); border-color: var(--ink); }
+  .model-card:hover .model-num,
+  .model-card:hover .model-name,
+  .model-card:hover .model-desc,
+  .model-card:hover .model-eg { color: var(--paper); }
+  .model-card:hover .model-eg { border-color: rgba(244, 247, 249, 0.2); }
+  .model-card:hover .model-tag { background: var(--copper); color: var(--paper); }
+
+  .model-card > * { position: relative; z-index: 1; }
+
+  .model-num {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--copper-deep);
+    margin-bottom: 16px;
+    transition: color 0.3s;
+  }
+
+  .model-name {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 26px;
+    color: var(--ink);
+    margin-bottom: 6px;
+    line-height: 1.2;
+    transition: color 0.3s;
+  }
+
+  .model-name-ar {
+    font-size: 15px;
+    color: var(--muted);
+    margin-bottom: 20px;
+    transition: color 0.3s;
+  }
+
+  .model-tag {
+    display: inline-block;
+    background: var(--paper-warm);
+    color: var(--ink);
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    margin-bottom: 18px;
+    transition: all 0.3s;
+  }
+
+  .model-desc {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--ink-deep);
+    margin-bottom: 20px;
+    transition: color 0.3s;
+  }
+
+  .model-eg {
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+    transition: all 0.3s;
+  }
+
+  .model-eg strong { color: var(--rust); font-weight: 700; }
+
+  /* ============ COMPANIES ============ */
+  .companies {
+    background: var(--paper-warm);
+    margin: 0 -32px;
+    padding: 100px 32px;
+  }
+
+  .companies .container { max-width: 1200px; }
+
+  .company-row {
+    display: grid;
+    grid-template-columns: 100px 200px 1fr 140px;
+    gap: 32px;
+    align-items: center;
+    padding: 36px 0;
+    border-bottom: 1px solid var(--line);
+    transition: padding 0.3s;
+  }
+
+  .company-row:hover { padding-right: 16px; }
+  .company-row:last-child { border-bottom: none; }
+
+  .company-rank {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px;
+    font-weight: 900;
+    color: var(--copper);
+    line-height: 1;
+    opacity: 0.6;
+  }
+
+  .company-name {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 28px;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+
+  .company-origin {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .company-desc {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--ink-deep);
+  }
+
+  .company-desc strong { color: var(--rust); font-weight: 700; }
+
+  .company-stat {
+    text-align: left;
+    padding-right: 24px;
+    border-right: 2px solid var(--rust);
+  }
+
+  .company-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 32px;
+    color: var(--ink);
+    line-height: 1;
+  }
+
+  .company-stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 6px;
+    line-height: 1.3;
+  }
+
+  /* ============ TIMELINE ============ */
+  .timeline-wrap {
+    position: relative;
+    margin-top: 80px;
+  }
+
+  .tl-toggle {
+    display: flex;
+    gap: 0;
+    margin-bottom: 60px;
+    border: 1px solid var(--ink);
+    width: fit-content;
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .tl-btn {
+    background: var(--paper);
+    color: var(--ink);
+    border: none;
+    padding: 12px 28px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .tl-btn.active {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .tl-btn:not(.active):hover { background: var(--paper-warm); }
+
+  .timeline {
+    position: relative;
+    padding: 20px 0;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 50%;
+    width: 2px;
+    background: var(--line);
+    transform: translateX(50%);
+  }
+
+  .tl-item {
+    display: grid;
+    grid-template-columns: 1fr 80px 1fr;
+    gap: 32px;
+    margin-bottom: 64px;
+    align-items: center;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.6s forwards;
+  }
+
+  .tl-item:nth-child(1) { animation-delay: 0.1s; }
+  .tl-item:nth-child(2) { animation-delay: 0.2s; }
+  .tl-item:nth-child(3) { animation-delay: 0.3s; }
+  .tl-item:nth-child(4) { animation-delay: 0.4s; }
+  .tl-item:nth-child(5) { animation-delay: 0.5s; }
+  .tl-item:nth-child(6) { animation-delay: 0.6s; }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .tl-year {
+    grid-column: 2;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 32px;
+    text-align: center;
+    color: var(--paper);
+    background: var(--ink);
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    position: relative;
+    z-index: 2;
+    line-height: 1;
+  }
+
+  .tl-year.future {
+    background: var(--paper);
+    color: var(--rust);
+    border: 2px dashed var(--rust);
+  }
+
+  .tl-year.global { background: var(--ink); }
+  .tl-year.saudi { background: var(--rust); }
+
+  .tl-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 24px 28px;
+    position: relative;
+  }
+
+  .tl-item.right .tl-card { grid-column: 1; }
+  .tl-item.left .tl-card { grid-column: 3; }
+
+  .tl-card::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 16px;
+    height: 1px;
+    background: var(--line);
+  }
+
+  .tl-item.right .tl-card::after { right: -16px; }
+  .tl-item.left .tl-card::after { left: -16px; }
+
+  .tl-card-flag {
+    display: inline-block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 8px;
+    padding: 3px 10px;
+    font-weight: 600;
+  }
+
+  .tl-card-flag.global { background: var(--ink); color: var(--paper); }
+  .tl-card-flag.saudi { background: var(--rust); color: var(--paper); }
+
+  .tl-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--ink);
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+
+  .tl-card p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .tl-card .tl-model {
+    margin-top: 12px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--copper-deep);
+  }
+
+  /* ============ FUTURE ============ */
+  .future {
+    background: var(--ink);
+    color: var(--paper);
+    margin: 0 -32px;
+    padding: 120px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .future::before {
+    content: '2030';
+    position: absolute;
+    top: 50%;
+    left: -50px;
+    transform: translateY(-50%);
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 480px;
+    line-height: 1;
+    color: rgba(244, 247, 249, 0.03);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .future .container { position: relative; z-index: 1; }
+
+  .future .section-eyebrow { color: var(--copper); }
+  .future .section-eyebrow .ch { color: var(--copper); }
+  .future .section-eyebrow::after { background: rgba(244, 247, 249, 0.15); }
+  .future .section-title { color: var(--paper); }
+  .future .section-intro { color: rgba(244, 247, 249, 0.7); }
+
+  .future-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-top: 60px;
+  }
+
+  .future-item {
+    border-top: 2px solid var(--copper);
+    padding-top: 24px;
+  }
+
+  .future-item h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    margin-bottom: 16px;
+    color: var(--paper);
+    line-height: 1.2;
+  }
+
+  .future-item p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: rgba(244, 247, 249, 0.8);
+  }
+
+  /* ============ CHALLENGES ============ */
+  .challenges-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-top: 40px;
+  }
+
+  .challenge {
+    border-top: 4px solid var(--rust);
+    padding-top: 20px;
+  }
+
+  .challenge .ch-num {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--copper-deep);
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+
+  .challenge h4 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+
+  .challenge p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--ink-deep);
+  }
+
+  /* ============ FOOTER ============ */
+  footer {
+    background: var(--ink-deep);
+    color: var(--paper);
+    padding: 60px 32px 40px;
+    margin-top: 0;
+  }
+
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 40px;
+  }
+
+  .footer-about h5,
+  .footer-col h5 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    margin-bottom: 16px;
+    color: var(--copper);
+  }
+
+  .footer-about p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgba(244, 247, 249, 0.7);
+  }
+
+  .footer-col ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .footer-col li {
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: rgba(244, 247, 249, 0.7);
+  }
+
+  .footer-col a {
+    color: rgba(244, 247, 249, 0.7);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-col a:hover { color: var(--copper); }
+
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 24px;
+    border-top: 1px solid rgba(244, 247, 249, 0.1);
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: rgba(244, 247, 249, 0.5);
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 900px) {
+    .hero-bottom { grid-template-columns: repeat(2, 1fr); }
+    .intro-grid { grid-template-columns: 1fr; gap: 32px; }
+    .models-grid { grid-template-columns: 1fr; }
+    .company-row { grid-template-columns: 60px 1fr; gap: 16px; }
+    .company-desc, .company-stat { grid-column: 1 / -1; }
+    .company-stat { border-right: none; padding-right: 0; text-align: right; }
+    .timeline::before { right: 32px; }
+    .tl-item { grid-template-columns: 64px 1fr; }
+    .tl-year { grid-column: 1; width: 64px; height: 64px; font-size: 22px; }
+    .tl-item.right .tl-card,
+    .tl-item.left .tl-card { grid-column: 2; }
+    .tl-item.right .tl-card::after,
+    .tl-item.left .tl-card::after { right: -16px; left: auto; }
+    .future-grid, .challenges-grid { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr; }
+    .future::before { font-size: 240px; }
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<h1 class="sr-only">الذكاء الاصطناعي في الفضاء والاستشعار عن بعد — مشروع بحثي في مقرر تقنيات الذكاء الاصطناعي</h1>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="hero-top container" style="padding: 0;">
+    <span>جامعة أم القرى · قسم الذكاء الاصطناعي</span>
+    <span class="badge">Research Project</span>
+  </div>
+
+  <div class="hero-center">
+    <div class="hero-eyebrow">A research case study in</div>
+    <h1>الذكاء الاصطناعي في<br>صناعة <span class="accent">الفضاء والاستشعار</span></h1>
+    <p class="hero-subtitle">كيف تستخدم صناعة الفضاء تقنيات الرؤية الحاسوبية والتعلم العميق لتحليل بيانات الأقمار الصناعية واكتشاف التغيرات الدقيقة على سطح الأرض.</p>
+    <p class="hero-supervisor">تحت إشراف د. أحمد الهندي · أستاذ الذكاء الاصطناعي</p>
+  </div>
+
+  <div class="hero-bottom container" style="padding: 0;">
+    <div class="stat">
+      <div class="stat-num"><span class="num">100+</span><span class="unit">TB</span></div>
+      <div class="stat-label">بيانات فضائية يتم جمعها يومياً</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num"><span class="num">95</span><span class="unit">٪</span></div>
+      <div class="stat-label">دقة نماذج ViT في اكتشاف التغيرات</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num"><span class="num">ساعات</span><span class="unit">فقط</span></div>
+      <div class="stat-label">لتقييم أضرار الكوارث بدلاً من أيام</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num"><span class="num">2030</span><span class="unit"><span class="term" tabindex="0">رؤية<span class="term-tip">مستهدف بناء التوائم الرقمية (Digital Twins) في مشاريع مثل نيوم — <em class="en">Vision</em></span></span></span></div>
+      <div class="stat-label">مستقبل التوائم الرقمية للأرض</div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ NAV ============ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <span class="nav-logo">AI × Space Sensing</span>
+    <ul class="nav-links">
+      <li><a href="#intro">المقدمة</a></li>
+      <li><a href="#models">النماذج</a></li>
+      <li><a href="#companies">الشركات</a></li>
+      <li><a href="#timeline">الخط الزمني</a></li>
+      <li><a href="#challenges">التحديات</a></li>
+      <li><a href="#future">المستقبل</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ============ INTRO ============ -->
+<section id="intro">
+  <div class="container">
+    <div class="section-eyebrow"><span class="ch num">1</span><span>المقدمة</span></div>
+    <h2 class="section-title">فجوة ضخمة بين التقاط الصور<br>وتحليلها بشرياً</h2>
+    <p class="section-intro">يُعد قطاع الاستشعار عن بعد ومراقبة الأرض من القطاعات التقنية الاستراتيجية. تنتج شبكات الأقمار الصناعية اليوم عشرات التيرابايتات من البيانات البصرية يومياً، مما يخلق تحدياً هائلاً يتمثل في استحالة تحليل هذه البيانات واستخراج الأنماط منها يدوياً.</p>
+
+    <div class="intro-grid">
+      <div>
+        <p style="font-size: 17px; line-height: 1.9; margin-bottom: 20px;">هنا تبرز الحاجة الماسة للذكاء الاصطناعي لأتمتة "اكتشاف التغيرات" (<span class="en">Change Detection</span>). بفضل النماذج المعمارية للرؤية الحاسوبية، تحول القطاع من مجرد بيع "صور خام" إلى توفير منصات للرؤى التحليلية الفورية.</p>
+
+        <p style="font-size: 17px; line-height: 1.9;">تتنوع التطبيقات بين التنبؤ بالكوارث الطبيعية، تتبع إزالة الغابات، مراقبة التوسع العمراني، وتقييم الأضرار، مما يجعل القطاع حجر الأساس للاستدامة والتخطيط المستقبلي.</p>
+      </div>
+
+      <div>
+        <blockquote class="pull-quote">
+          قدرة نماذج التعلم العميق أتاحت أتمتة مهام كانت تُعتبر مستحيلة على المستوى البشري المحدود، ومع ذلك تبقى كفاءتها مرهونة بفهمنا الدقيق لنقاط قصورها والتحيزات الجغرافية.
+          <cite>— من الخاتمة الشخصية للبحث</cite>
+        </blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODELS ============ -->
+<section id="models" style="background: var(--paper-warm); margin: 0 -32px; padding: 100px 32px;">
+  <div class="container">
+    <div class="section-eyebrow"><span class="ch num">2</span><span>نماذج التعلم العميق</span></div>
+    <h2 class="section-title">معماريات الرؤية الحاسوبية<br>المستخدمة فضائياً</h2>
+    <p class="section-intro">يعتمد المجال على نماذج رؤية حاسوبية فائقة الدقة للتعامل مع التشوهات البصرية والبيانات الشاسعة، وتنقسم إلى نماذج تصنيفية وتوليدية.</p>
+
+    <div class="models-grid">
+      <article class="model-card">
+        <div class="model-num en">Model · 01</div>
+        <h3 class="model-name">CNN / U-Net</h3>
+        <div class="model-name-ar">الشبكات الالتفافية</div>
+        <span class="model-tag">Predictive AI</span>
+        <p class="model-desc">البنية الأساسية المهيمنة لسنوات في مهام التجزئة الدلالية واكتشاف التغيرات. ممتازة في التعرف على الأشكال الهندسية المعقدة كالمباني والطرق.</p>
+        <div class="model-eg"><strong>تطبيق:</strong> تصنيف الغطاء الأرضي الدقيق على مستوى البكسل (Pixel-level) واكتشاف التعديات العمرانية.</div>
+      </article>
+
+      <article class="model-card">
+        <div class="model-num en">Model · 02</div>
+        <h3 class="model-name">Vision Transformers</h3>
+        <div class="model-name-ar">محولات الرؤية (ViT)</div>
+        <span class="model-tag">Predictive AI</span>
+        <p class="model-desc">تعتمد على تقنية "الانتباه الذاتي" لفهم العلاقات المكانية المعقدة. تتفوق بوضوح في رصد التغيرات واسعة النطاق كالبيئات المفتوحة والغابات.</p>
+        <div class="model-eg"><strong>تطبيق:</strong> نماذج مثل <span class="en">ChangeViT</span> تُستخدم لمراقبة التغيرات المناخية والزراعية على مساحات شاسعة.</div>
+      </article>
+
+      <article class="model-card">
+        <div class="model-num en">Model · 03</div>
+        <h3 class="model-name">Diffusion & GANs</h3>
+        <div class="model-name-ar">نماذج الانتشار والتوليد</div>
+        <span class="model-tag">Generative AI</span>
+        <p class="model-desc">تتدخل كعامل تمكين لمعالجة مشاكل جودة الصورة. تقوم بعكس عمليات التشويش البيئي كإزالة الغيوم افتراضياً من الصور البصرية.</p>
+        <div class="model-eg"><strong>تطبيق:</strong> تقنية <span class="en">Super-Resolution</span> لتحويل صور الأقمار منخفضة الدقة إلى صور عالية التفاصيل.</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPANIES ============ -->
+<section id="companies" class="companies">
+  <div class="container">
+    <div class="section-eyebrow"><span class="ch num">3</span><span>الشركات الرائدة</span></div>
+    <h2 class="section-title">رواد المراقبة الذكية<br>للأرض</h2>
+    <p class="section-intro">تطوير الذكاء الاصطناعي الفضائي تقوده شركات تمتلك أساطيل من الأقمار الصناعية أو منصات حوسبة سحابية ضخمة.</p>
+
+    <div class="company-row">
+      <div class="company-rank num">01</div>
+      <div>
+        <div class="company-name">Planet Labs</div>
+        <div class="company-origin">USA · Founded <span class="num">2010</span></div>
+      </div>
+      <p class="company-desc">تمتلك أكبر أسطول أقمار صناعية يغطي مساحة الأرض يومياً. تستخدم منصات تعتمد على <strong>Random Forests</strong> و <strong>CNNs</strong> لأتمتة الكشف عن نمو الغابات والتغيرات الطبوغرافية بمليارات البكسلات يومياً.</p>
+      <div class="company-stat">
+        <div class="company-stat-num num">Daily</div>
+        <div class="company-stat-label">مسح شامل للأرض يومياً</div>
+      </div>
+    </div>
+
+    <div class="company-row">
+      <div class="company-rank num">02</div>
+      <div>
+        <div class="company-name">Maxar Tech</div>
+        <div class="company-origin">USA · Founded <span class="num">1969</span> (Evolved)</div>
+      </div>
+      <p class="company-desc">تركز على توفير البيانات الاستخباراتية الفضائية عالية الدقة. تعتمد على خوارزميات <span class="en">Computer Vision</span> وبرامج استجابة الكوارث (Open Data) لإحصاء <strong>المباني المتضررة</strong> فور وقوع الكوارث الطبيعية.</p>
+      <div class="company-stat">
+        <div class="company-stat-num num">Hours</div>
+        <div class="company-stat-label">زمن تقييم أضرار الزلازل</div>
+      </div>
+    </div>
+
+    <div class="company-row">
+      <div class="company-rank num">03</div>
+      <div>
+        <div class="company-name">Descartes Labs</div>
+        <div class="company-origin">USA · Founded <span class="num">2014</span></div>
+      </div>
+      <p class="company-desc">منصة تحليلات سحابية تدمج البيانات الفضائية مع قراءات الطقس. تستخدم <strong>Multimodal Deep Learning</strong> لإنشاء نماذج تنبؤية للإنتاج الزراعي تنافس دقتها تقارير وزارة الزراعة الأمريكية.</p>
+      <div class="company-stat">
+        <div class="company-stat-num num">Global</div>
+        <div class="company-stat-label">تنبؤ دقيق بحجم المحاصيل</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TIMELINE ============ -->
+<section id="timeline">
+  <div class="container">
+    <div class="section-eyebrow"><span class="ch num">4</span><span>الخط الزمني</span></div>
+    <h2 class="section-title">تطور استشعار الفضاء<br>نحو <span class="num">2030</span></h2>
+    <p class="section-intro">كيف تطورت نماذج معالجة الصور الفضائية بالتزامن مع توسع الطموح السعودي في قطاع الفضاء.</p>
+
+    <div class="timeline-wrap">
+      <div class="tl-toggle" role="tablist">
+        <button class="tl-btn active" data-filter="all">الكل</button>
+        <button class="tl-btn" data-filter="global">عالمي</button>
+        <button class="tl-btn" data-filter="saudi">سعودي</button>
+      </div>
+
+      <div class="timeline" id="timeline">
+
+        <div class="tl-item right" data-track="global">
+          <div class="tl-card">
+            <span class="tl-card-flag global">Global</span>
+            <h4>ظهور معمارية U-Net</h4>
+            <p>نشر ورقة U-Net التي أصبحت لاحقاً المعيار الذهبي في التجزئة الدلالية لاكتشاف وتصنيف المباني من الفضاء.</p>
+            <div class="tl-model en">Model: CNN (U-Net)</div>
+          </div>
+          <div class="tl-year global num">2015</div>
+        </div>
+
+        <div class="tl-item left" data-track="saudi">
+          <div class="tl-year saudi num">2018</div>
+          <div class="tl-card">
+            <span class="tl-card-flag saudi">Saudi</span>
+            <h4>تأسيس الهيئة السعودية للفضاء</h4>
+            <p>انطلاق الجهود الوطنية الموحدة لتعزيز قطاع الفضاء والاستفادة من تقنيات المراقبة والاستشعار.</p>
+          </div>
+        </div>
+
+        <div class="tl-item right" data-track="global">
+          <div class="tl-card">
+            <span class="tl-card-flag global">Global</span>
+            <h4>ثورة Vision Transformers</h4>
+            <p>بدء تطبيق محولات الرؤية على صور الأقمار الصناعية، مما حسن من القدرة على تحليل المساحات الشاسعة والغابات.</p>
+            <div class="tl-model en">Model: ViT for RS</div>
+          </div>
+          <div class="tl-year global num">2021</div>
+        </div>
+
+        <div class="tl-item left" data-track="saudi">
+          <div class="tl-year saudi num">2023</div>
+          <div class="tl-card">
+            <span class="tl-card-flag saudi">Saudi</span>
+            <h4>رواد الفضاء وبرنامج KACST</h4>
+            <p>إطلاق رواد فضاء سعوديين لمحطة الفضاء الدولية، بالتزامن مع تعزيز مدينة الملك عبدالعزيز للعلوم والتقنية لأبحاث مراقبة الأرض بالذكاء الاصطناعي.</p>
+            <div class="tl-model en">Space Exploration</div>
+          </div>
+        </div>
+
+        <div class="tl-item right" data-track="global">
+          <div class="tl-card">
+            <span class="tl-card-flag global">Global</span>
+            <h4>النماذج التوليدية للفضاء</h4>
+            <p>اعتماد نماذج الانتشار (Diffusion) لإزالة الغيوم الكثيفة وتحسين دقة الصور (Super-Resolution) بشكل تجاري.</p>
+            <div class="tl-model en">Generative AI: Diffusion</div>
+          </div>
+          <div class="tl-year global num">2024</div>
+        </div>
+
+        <div class="tl-item left" data-track="saudi">
+          <div class="tl-card" style="border: 2px dashed var(--rust); background: rgba(230, 57, 70, 0.03);">
+            <span class="tl-card-flag saudi">Saudi · Target</span>
+            <h4>التوائم الرقمية للمدن الذكية</h4>
+            <p>استغلال تحليلات الاستشعار عن بعد لدعم المشاريع الكبرى (مثل نيوم) بتوائم رقمية حية، تعكس التغيرات البيئية والعمرانية بالوقت الفعلي.</p>
+            <div class="tl-model" style="color: var(--rust);">Vision 2030</div>
+          </div>
+          <div class="tl-year future num">2030</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHALLENGES ============ -->
+<section id="challenges">
+  <div class="container">
+    <div class="section-eyebrow"><span class="ch num">5</span><span>التحديات</span></div>
+    <h2 class="section-title">العوائق أمام تحليل<br>البيانات الفضائية</h2>
+    <p class="section-intro">رغم التطور المذهل، يصطدم تطبيق الذكاء الاصطناعي على صور الأقمار بتحديات تقنية وأخلاقية عميقة.</p>
+
+    <div class="challenges-grid">
+      <div class="challenge">
+        <div class="ch-num en">Challenge · 01</div>
+        <h4>شح البيانات المعنونة</h4>
+        <p>التحدي الأبرز. تدريب نماذج اكتشاف التغيرات يتطلب مئات الساعات من الخبراء البشريين لرسم وتصنيف المساحات جغرافياً، وهي عملية بالغة التكلفة.</p>
+      </div>
+
+      <div class="challenge">
+        <div class="ch-num en">Challenge · 02</div>
+        <h4>تفاوت النطاق الجغرافي</h4>
+        <p>مفهوم الـ <span class="en">Domain Shift</span>: النموذج المدرب بدقة 95% على مدن أمريكية قد يفشل تماماً عند تطبيقه في مكة المكرمة لاختلاف المعمار وطبيعة الغطاء الأرضي.</p>
+      </div>
+
+      <div class="challenge">
+        <div class="ch-num en">Challenge · 03</div>
+        <h4>انتهاك الخصوصية والتحيز</h4>
+        <p>الدقة الفائقة للصور تتيح مراقبة الأنشطة اليومية بدقة. إضافة إلى ذلك، تُدرَّب معظم الخوارزميات على بيانات العالم المتقدم، مما يُقلل من دقتها في التنبؤ بكوارث الدول النامية.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FUTURE ============ -->
+<section id="future" class="future">
+  <div class="container">
+    <div class="section-eyebrow"><span class="ch num">6</span><span>المستقبل</span></div>
+    <h2 class="section-title">ثلاثة اتجاهات ترسم<br>السنوات القادمة</h2>
+    <p class="section-intro">يتجه قطاع الاستشعار عن بعد بحلول 2030 نحو قدرات ذاتية التفكير وتحليلات لحظية.</p>
+
+    <div class="future-grid">
+      <div class="future-item">
+        <h4>التوائم الرقمية للأرض</h4>
+        <p>نماذج ثلاثية الأبعاد حية تُحدث مستمراً ببيانات الأقمار الصناعية، تتيح للمهندسين محاكاة التطور العمراني وتأثيرات التغير المناخي افتراضياً قبل اتخاذ القرارات.</p>
+      </div>
+
+      <div class="future-item">
+        <h4>الحوسبة الطرفية في الفضاء</h4>
+        <p>بدلاً من نقل التيرابايتات للأرض، ستقوم الأقمار الصناعية المزودة بشرائح AI (Edge Computing) بتحليل الصور في المدار وإرسال بيانات "الإنذار والتغير" فقط، مما يسرع الاستجابة.</p>
+      </div>
+
+      <div class="future-item">
+        <h4>السعودية وريادة الفضاء</h4>
+        <p>مع تحول وكالة الفضاء السعودية وتنامي قدرات البحث في جامعاتنا، ستلعب المملكة دوراً بارزاً في توطين تقنيات معالجة صور الفضاء لتخدم المشاريع الجيومكانية العملاقة محلياً.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-about">
+      <h5>حول هذا المشروع</h5>
+      <p>هذه الصفحة نموذج لمشروع تطبيقي لطلاب جامعة أم القرى — قسم الذكاء الاصطناعي. تم إنشاؤها وتصميمها بالكامل باستخدام الذكاء الاصطناعي التوليدي بناءً على الأبحاث الأكاديمية.</p>
+    </div>
+
+    <div class="footer-col">
+      <h5>Sources & Papers</h5>
+      <ul>
+        <li>Jiang, B. (2023) VcT: Visual change Transformer</li>
+        <li>arXiv:2406.12847 - ChangeViT</li>
+        <li>MDPI Remote Sensing Reports</li>
+        <li>Planet Labs Case Study</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h5>Companies Cited</h5>
+      <ul>
+        <li><a href="#">Planet Labs</a></li>
+        <li><a href="#">Maxar Technologies</a></li>
+        <li><a href="#">Descartes Labs</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>تنفيذ: مهند ابراهيم سيام · جامعة أم القرى · 2026</span>
+    <span class="en">Designed by Mohanad Siam · Ready for GitHub Pages</span>
+  </div>
+</footer>
+
+<script>
+  // Timeline filter
+  const buttons = document.querySelectorAll('.tl-btn');
+  const items = document.querySelectorAll('.tl-item');
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      items.forEach(item => {
+        if (filter === 'all' || item.dataset.track === filter) {
+          item.style.display = '';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) {
+        const offset = target.offsetTop - 80;
+        window.scrollTo({ top: offset, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
